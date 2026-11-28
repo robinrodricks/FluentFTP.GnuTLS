@@ -7,7 +7,9 @@ TBUILD=x86_64-pc-linux-gnu
 
 # Target ARM64/Win64
 THOST=aarch64-w64-mingw32
-TCC=cc # = aarch64-w64-mingw32-gcc
+TCC=$THOST-gcc
+TAR=$THOST-ar
+TRANLIB=$THOST-ranlib
 
 # Paths
 TBASE=$THOME/build-gnutls-dlls/src-$THOST
@@ -16,6 +18,10 @@ TPREFIX=$TBASE/compiled
 export TBUILD=$TBUILD
 export THOST=$THOST
 export TPREFIX=$TPREFIX
+export CC=$TCC
+export CC_FOR_BUILD=gcc
+export AR=$TAR
+export RANLIB=$TRANLIB
 export PATH="$TPREFIX/bin:$PATH"
 export LDFLAGS="-L$TPREFIX/lib"
 export LD_LIBRARY_PATH="$TPREFIX/lib"
@@ -52,13 +58,12 @@ tar xvf $TVER.tar.lz
 
 cd $TVER
 
-CC_FOR_BUILD=$TCC ./configure \
+./configure \
 --build=$TBUILD \
 --host=$THOST \
 --prefix="$TPREFIX" \
 --enable-shared \
 --disable-static \
---enable-fat \
 CFLAGS="-Wno-attributes"
 
 make -j

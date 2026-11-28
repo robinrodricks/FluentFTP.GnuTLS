@@ -7,7 +7,8 @@ TBUILD=x86_64-pc-linux-gnu
 
 # Target ARM64/Win64
 THOST=aarch64-w64-mingw32
-TCC=gcc # = aarch64-w64-mingw32-gcc
+TCC=$THOST-gcc
+TSTRIP=$THOST-strip
 
 # Paths
 TBASE=$THOME/build-gnutls-dlls/src-$THOST
@@ -15,6 +16,7 @@ TPREFIX=$TBASE/compiled
 
 export TBUILD=$TBUILD
 export THOST=$THOST
+export TCC=$TCC
 export TPREFIX=$TPREFIX
 export PATH="$TPREFIX/bin:$PATH"
 export LDFLAGS="-L$TPREFIX/lib"
@@ -35,7 +37,7 @@ echo "CPPFLAGS=$CPPFLAGS"
 echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH"
 echo -e "\r\n"
 
-$THOST-strip $TPREFIX/bin/*.dll
+"$TSTRIP" $TPREFIX/bin/*.dll
 
 cd $TBASE
 
