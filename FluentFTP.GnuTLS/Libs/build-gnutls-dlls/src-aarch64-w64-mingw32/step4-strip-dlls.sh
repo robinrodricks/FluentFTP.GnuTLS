@@ -3,12 +3,9 @@
 THOME=/root
 
 # We are building on this arch, typically Win11 -> WSL2: debian(trixie)
-# dpkg --add-architecture i386
-# apt install build-essential mingw-64 pkg-config automake autoconf libtool make gettext lzip xz-utils
 TBUILD=x86_64-pc-linux-gnu
 
 # Target ARM64/Win64
-# https://github.com/Windows-on-ARM-Experiments/msys2-woarm64-build
 THOST=aarch64-w64-mingw32
 TCC=gcc # = aarch64-w64-mingw32-gcc
 
