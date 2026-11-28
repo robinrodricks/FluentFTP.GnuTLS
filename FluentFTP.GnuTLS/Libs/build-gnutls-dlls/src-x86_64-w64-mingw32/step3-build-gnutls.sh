@@ -1,10 +1,9 @@
 #!/bin/bash
 
-THOME=/root
+THOME=/home/user
 
 # We are building on this arch, typically Win11 -> WSL2: debian(trixie)
-# dpkg --add-architecture i386
-# apt install build-essential mingw-64 pkg-config automake autoconf libtool make gettext lzip xz-utils
+# apt install mingw-w64
 TBUILD=x86_64-pc-linux-gnu
 
 # Target x86_64/Win64

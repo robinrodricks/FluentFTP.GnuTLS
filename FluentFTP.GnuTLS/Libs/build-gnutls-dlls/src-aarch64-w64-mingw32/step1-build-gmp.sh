@@ -1,6 +1,6 @@
 #!/bin/bash
 
-THOME=/root
+THOME=/home/user
 
 # We are building on this arch, typically Win11 -> WSL2: debian(trixie)
 TBUILD=x86_64-pc-linux-gnu
