@@ -1,0 +1,44 @@
+#!/bin/bash
+
+THOME=/root
+
+# We are building on this arch, typically Win11 -> WSL2: debian(trixie)
+# dpkg --add-architecture i386
+# apt install build-essential mingw-64 pkg-config automake autoconf libtool make gettext lzip xz-utils
+TBUILD=x86_64-pc-linux-gnu
+
+# Target x86_64/Win64
+THOST=x86_64-w64-mingw32
+TCC=gcc # = x86_64-w64-mingw32-gcc
+
+# Paths
+TBASE=$THOME/build-gnutls-dlls/src-$THOST
+TPREFIX=$TBASE/compiled
+
+export TBUILD=$TBUILD
+export THOST=$THOST
+export TPREFIX=$TPREFIX
+export PATH="$TPREFIX/bin:$PATH"
+export LDFLAGS="-L$TPREFIX/lib"
+export LD_LIBRARY_PATH="$TPREFIX/lib"
+export CPPFLAGS="-I$TPREFIX/include"
+export PKG_CONFIG_PATH="$TPREFIX/lib/pkgconfig"
+
+echo "Current Environment:"
+echo "===================="
+echo -e "\r\n"
+echo "BUILD:  $TBUILD"
+echo "HOST: $THOST"
+echo "PFX:  $TPREFIX"
+echo ""
+echo "LDFLAGS=$LDFLAGS"
+echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
+echo "CPPFLAGS=$CPPFLAGS"
+echo "PKG_CONFIG_PATH=$PKG_CONFIG_PATH"
+echo -e "\r\n"
+
+$THOST-strip $TPREFIX/bin/*.dll
+
+cd $TBASE
+
+exit
