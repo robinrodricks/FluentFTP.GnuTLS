@@ -173,7 +173,12 @@ namespace FluentFTP.GnuTLS {
 								if (weAreControlConnection) {
 									Logging.LogGnuFunc(GnuMessage.ShowClientCertificatePEM, "X.509 Certificate (PEM)" + Environment.NewLine + cOutput);
 								}
-								pCertS = cOutput;
+								// The first certificate in the peer list is the server's own certificate
+								// any following ones are its issuer chain. Pass the server's own certificate
+								// to the validation callback, as SslStream does.
+								if (i == 0) {
+									pCertS = cOutput;
+								}
 							}
 							finally {
 								GnuTls.GnuTlsFree(cinfo.ptr);
