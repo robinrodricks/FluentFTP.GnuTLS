@@ -1,5 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
+	<Target Name="Message">
+		<Message Importance="High" Text="$(MSBuildProjectName): Configuration = $(Configuration)" />
+		<Message Importance="High" Text="$(MSBuildProjectName): Platform = $(Platform)" />
+		<Message Importance="High" Text="$(MSBuildProjectName): RuntimeIdentifier = $(RuntimeIdentifier)" />
+	</Target>
+	
 	<PropertyGroup>
 		<PackageId>FluentFTP.GnuTLS</PackageId>
 		<Title>FluentFTP.GnuTLS</Title>
