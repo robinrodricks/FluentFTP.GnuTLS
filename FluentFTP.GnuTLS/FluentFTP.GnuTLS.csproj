@@ -43,7 +43,16 @@
 			So we populate the content folder by ourself. This saves an enormous amount of space.
 		-->
 		<ContentTargetFolders>content;contentFiles</ContentTargetFolders>
-    </PropertyGroup>
+
+		<!--
+			We need to know the target platform to copy the correct .dll files to the output folder.
+		-->
+		<GnuTlsNativeDir Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'AnyCPU'">Libs\dll-x86_64-w64</GnuTlsNativeDir>
+		<GnuTlsNativeDir Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'x64'">Libs\dll-x86_64-w64</GnuTlsNativeDir>
+		<GnuTlsNativeDir Condition="'$(RuntimeIdentifier)' == '' and '$(Platform)' == 'ARM64'">Libs\dll-aarch64-w64</GnuTlsNativeDir>
+		<GnuTlsNativeDir Condition="'$(RuntimeIdentifier)' == 'win-x64'">Libs\dll-x86_64-w64</GnuTlsNativeDir>
+		<GnuTlsNativeDir Condition="'$(RuntimeIdentifier)' == 'win-arm64'">Libs\dll-aarch64-w64</GnuTlsNativeDir>
+	</PropertyGroup>
 
 	<ItemGroup>
 		<PackageReference Include="FluentFTP" Version="48.0.3" />
@@ -54,7 +63,7 @@
 		the root location where the main executable resides.
     -->
     <ItemGroup>
-        <NoneWithTargetPath Include="Libs\dll-x86_64-w64\**">
+        <NoneWithTargetPath Include="$(GnuTlsNativeDir)\**">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
             <TargetPath>%(Filename)%(Extension)</TargetPath>
         </NoneWithTargetPath>
@@ -86,7 +95,7 @@
 	<!-- This copies the .dll files to the package "contentFiles" folders for package reference
 	     projects, but without the path. -->
 	<ItemGroup>
-		<None Include="Libs\dll-x86_64-w64\**">
+		<None Include="$(GnuTlsNativeDir)\**">
 			<Pack>True</Pack>
 			<PackagePath>\contentFiles\%(Filename)%(Extension)</PackagePath>
 		</None>
@@ -95,7 +104,7 @@
 	<!-- This copies the .dll files to the package "content" folder for packages.config projects,
 		 but without the path. -->
 	<ItemGroup>
-		<None Include="Libs\dll-x86_64-w64\**">
+		<None Include="$(GnuTlsNativeDir)\**">
 			<Pack>True</Pack>
 			<PackagePath>\content\%(Filename)%(Extension)</PackagePath>
 		</None>
